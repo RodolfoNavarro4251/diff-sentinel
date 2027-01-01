@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import patch
+
 from pr_guard.cli import scan_diff
 
 
