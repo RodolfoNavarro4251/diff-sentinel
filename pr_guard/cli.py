@@ -1,5 +1,4 @@
 import argparse
-import os
 import re
 import stat
 import subprocess
@@ -113,16 +112,26 @@ def generate_summary(base: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="pr-guard", description="Pre-push Git guardrail CLI")
+    parser = argparse.ArgumentParser(
+        prog="pr-guard", description="Pre-push Git guardrail CLI"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    scan_parser = subparsers.add_parser("scan", help="Scan git diff for secrets and debug code")
-    scan_parser.add_argument("--staged", action="store_true", help="Scan staged changes")
+    scan_parser = subparsers.add_parser(
+        "scan", help="Scan git diff for secrets and debug code"
+    )
+    scan_parser.add_argument(
+        "--staged", action="store_true", help="Scan staged changes"
+    )
 
     subparsers.add_parser("init", help="Install pre-push Git hook")
 
-    summary_parser = subparsers.add_parser("summary", help="Generate Markdown PR summary")
-    summary_parser.add_argument("--base", default="main", help="Base branch (default: main)")
+    summary_parser = subparsers.add_parser(
+        "summary", help="Generate Markdown PR summary"
+    )
+    summary_parser.add_argument(
+        "--base", default="main", help="Base branch (default: main)"
+    )
 
     args = parser.parse_args()
 
