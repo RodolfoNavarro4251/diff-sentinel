@@ -1,0 +1,16 @@
+# Copy this file to .prguard.toml in your project root to customize rules
+
+[scan]
+# Set to true to block git push even on WARNING-level findings (e.g., console.log)
+fail_on_warning = false
+
+# Maximum allowed file size in megabytes before triggering a binary warning
+max_file_size_mb = 5
+
+[ignore]
+# Glob patterns to exclude from scanning
+paths = [
+  "tests/fixtures/*",
+  "docs/examples/*",
+  "*.lock"
+]
