@@ -22,10 +22,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package
+      - name: Install package and linter
         run: |
           python -m pip install --upgrade pip
-          pip install -e .
+          pip install -e . ruff
 
       - name: Run unit tests
         run: |
@@ -33,5 +33,4 @@ jobs:
 
       - name: Run Ruff linter
         run: |
-          pip install ruff
           ruff check .
