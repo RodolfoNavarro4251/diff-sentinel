@@ -13,3 +13,6 @@ dependencies = []
 
 [project.scripts]
 pr-guard = "pr_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pr_guard*"]
